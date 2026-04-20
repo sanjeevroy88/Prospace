@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Prospace Industrial Parks</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f4f5f7;--surface:#ffffff;--surface2:#f8f9fb;
+  --border:#e4e7ec;--border2:#d1d5db;
+  --accent:#e8630a;--accent-light:#fff2ea;--accent-mid:#f97316;
+  --text:#111827;--text2:#374151;--text3:#6b7280;--text4:#9ca3af;
+  --green:#16a34a;--green-bg:#f0fdf4;
+  --blue:#2563eb;--blue-bg:#eff6ff;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --yellow:#d97706;--yellow-bg:#fffbeb;
+  --radius:10px;--radius-sm:7px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',system-ui,sans-serif;font-size:14px;}
+a{text-decoration:none;}
+
+/* ── HEADER ── */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px 0;position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
+.hdr-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.logo{width:34px;height:34px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;flex-shrink:0;letter-spacing:-.5px;}
+.brand-name{font-size:13px;font-weight:800;color:var(--text);line-height:1.2;}
+.brand-sub{font-size:10px;color:var(--text3);margin-top:1px;}
+.hdr-pills{margin-left:auto;display:flex;gap:6px;}
+.pill{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+.pill-o{background:var(--accent-light);color:var(--accent);}
+.pill-g{background:var(--green-bg);color:var(--green);}
+/* TABS */
+.tabs{display:flex;}
+.tab{flex:1;padding:8px 4px;text-align:center;font-size:11px;font-weight:700;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;display:flex;align-items:center;justify-content:center;gap:4px;}
+.tab svg{width:13px;height:13px;flex-shrink:0;}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* ── SEARCH ── */
+.sbar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;}
+.sw{flex:1;position:relative;}
+.sw input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px 8px 30px;color:var(--text);font-size:13px;outline:none;transition:border-color .15s;}
+.sw input:focus{border-color:var(--accent-mid);background:#fff;}
+.sw input::placeholder{color:var(--text4);}
+.sw .si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text4);}
+.fbtn{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 11px;color:var(--text3);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;transition:all .15s;}
+.fbtn.on{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent);}
+
+/* CHIPS */
+.chips{display:flex;gap:5px;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:var(--surface);border-bottom:1px solid var(--border);}
+.chips::-webkit-scrollbar{display:none;}
+.chip{padding:4px 11px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;border:1px solid var(--border);color:var(--text3);background:var(--bg);transition:all .15s;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ── MAIN ── */
+.main{padding:12px 14px;max-width:1200px;margin:0 auto;}
+.slbl{font-size:10px;color:var(--text4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:9px;font-weight:700;}
+
+/* COMPANY CARDS */
+.clist{display:grid;gap:9px;}
+@media(min-width:580px){.clist{grid-template-columns:1fr 1fr;}}
+@media(min-width:860px){.clist{grid-template-columns:1fr 1fr 1fr;}}
+@media(min-width:1100px){.clist{grid-template-columns:1fr 1fr 1fr 1fr;}}
+
+.ccard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 13px;cursor:pointer;transition:box-shadow .15s,border-color .15s;position:relative;overflow:hidden;}
+.ccard:hover{border-color:var(--border2);box-shadow:var(--shadow-md);}
+.ccard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;}
+.acc0::before{background:#e8630a;}.acc1::before{background:#2563eb;}.acc2::before{background:#16a34a;}
+.acc3::before{background:#7c3aed;}.acc4::before{background:#db2777;}.acc5::before{background:#0891b2;}
+.acc6::before{background:#d97706;}.acc7::before{background:#059669;}
+
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.cc-name{font-size:13px;font-weight:800;color:var(--text);line-height:1.3;padding-right:8px;}
+.blk-tag{font-size:9px;font-weight:800;background:var(--accent-light);color:var(--accent);padding:2px 7px;border-radius:5px;white-space:nowrap;flex-shrink:0;}
+.cc-row{display:flex;gap:10px;margin-bottom:8px;}
+.cc-m{font-size:10px;color:var(--text3);display:flex;align-items:center;gap:3px;}
+.cc-names{display:flex;flex-wrap:wrap;gap:3px;}
+.ntag{font-size:10px;padding:2px 7px;border-radius:5px;font-weight:600;}
+.ntag.full{background:var(--green-bg);color:var(--green);}
+.ntag.notel{background:var(--red-bg);color:var(--red);}
+.ntag.noeml{background:var(--bg);color:var(--text3);border:1px solid var(--border);}
+
+/* PERSON LIST */
+.plist{display:grid;gap:6px;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:box-shadow .15s,border-color .15s;}
+.pcard:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.av{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;}
+.pinfo{flex:1;min-width:0;}
+.pname{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pco{font-size:10px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pbl{font-size:9px;font-weight:700;color:var(--accent);margin-top:1px;}
+.picons{display:flex;gap:4px;flex-shrink:0;}
+.ico{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;}
+.ico svg{width:12px;height:12px;}
+.ico.g{background:var(--green-bg);}.ico.g svg{stroke:var(--green);}
+.ico.b{background:var(--blue-bg);}.ico.b svg{stroke:var(--blue);}
+.ico.r{background:var(--red-bg);}.ico.r svg{stroke:var(--red);}
+.ico.gr{background:var(--bg);}.ico.gr svg{stroke:var(--text4);}
+
+/* MODAL */
+.ov-wrap{display:none;position:fixed;inset:0;background:rgba(17,24,39,.35);z-index:200;justify-content:flex-end;align-items:flex-end;backdrop-filter:blur(2px);}
+.ov-wrap.open{display:flex;}
+@media(min-width:600px){.ov-wrap{align-items:center;justify-content:center;}}
+.modal{background:var(--surface);border-radius:16px 16px 0 0;width:100%;max-width:460px;padding:16px 18px 28px;animation:su .25s ease;max-height:88vh;overflow-y:auto;box-shadow:0 -4px 30px rgba(0,0,0,.12);}
+@media(min-width:600px){.modal{border-radius:14px;box-shadow:var(--shadow-md);}}
+@keyframes su{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.mhandle{width:32px;height:3px;background:var(--border2);border-radius:2px;margin:0 auto 14px;}
+.mtitle{font-size:16px;font-weight:800;color:var(--text);margin-bottom:2px;}
+.msub{font-size:11px;color:var(--text3);margin-bottom:14px;}
+.mfield{background:var(--bg);border-radius:var(--radius-sm);padding:9px 11px;margin-bottom:7px;}
+.mfl{font-size:9px;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;font-weight:700;}
+.mfv{font-size:13px;color:var(--text);font-weight:700;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px;}
+.macts{display:flex;gap:8px;margin-top:14px;}
+.btn{flex:1;padding:11px 10px;border-radius:var(--radius-sm);font-size:12px;font-weight:800;border:none;cursor:pointer;text-align:center;text-decoration:none;display:block;transition:opacity .15s;}
+.btn:active{opacity:.8;}
+.btn-p{background:var(--accent);color:#fff;}
+.btn-b{background:var(--blue-bg);color:var(--blue);}
+.btn-d{background:var(--bg);color:var(--text3);border:1px solid var(--border);}
+.mbadge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:5px;margin-right:5px;}
+.mbadge.ok{background:var(--green-bg);color:var(--green);}
+.mbadge.miss{background:var(--red-bg);color:var(--red);}
+
+/* MAIL */
+.mcomp{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px;box-shadow:var(--shadow);}
+.mcomp h3{font-size:13px;font-weight:800;margin-bottom:12px;color:var(--text);}
+.frow{margin-bottom:9px;}
+.frow label{font-size:10px;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px;font-weight:700;}
+.frow input,.frow textarea,.frow select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;color:var(--text);font-size:13px;outline:none;font-family:inherit;transition:border-color .15s;}
+.frow input:focus,.frow textarea:focus,.frow select:focus{border-color:var(--accent-mid);background:#fff;}
+.frow textarea{resize:vertical;min-height:76px;}
+.sbtn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:800;cursor:pointer;margin-top:4px;}
+.mitem{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:6px;display:flex;gap:9px;align-items:center;box-shadow:var(--shadow);}
+.mico{width:30px;height:30px;background:var(--blue-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mico svg{width:14px;height:14px;stroke:var(--blue);}
+.msent{font-size:9px;padding:2px 7px;border-radius:4px;font-weight:800;background:var(--green-bg);color:var(--green);flex-shrink:0;}
+
+/* OVERVIEW */
+.ovg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+@media(min-width:580px){.ovg{grid-template-columns:repeat(4,1fr);}}
+.ovc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);}
+.ovc .lbl{font-size:10px;color:var(--text4);text-transform:uppercase;font-weight:700;margin-bottom:4px;}
+.ovc .val{font-size:24px;font-weight:900;}
+.ovco{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:box-shadow .15s;}
+.ovco:hover{box-shadow:var(--shadow);}
+
+.empty{text-align:center;padding:40px 20px;color:var(--text4);}
+.empty-i{font-size:32px;margin-bottom:8px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo">P</div>
+    <div>
+      <div class="brand-name">Prospace Industrial Parks</div>
+      <div class="brand-sub">Tenant Contact Directory</div>
+    </div>
+    <div class="hdr-pills">
+      <span class="pill pill-o">136 Contacts</span>
+      <span class="pill pill-g">54 Cos</span>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" onclick="sw('dir',this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      Directory
+    </div>
+    <div class="tab" onclick="sw('con',this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+      Contacts
+    </div>
+    <div class="tab" onclick="sw('mail',this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 4.5l6 4.5 6-4.5"/></svg>
+      Mail Hub
+    </div>
+    <div class="tab" onclick="sw('ov',this)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12l4-5 3 3 2-4 3 3"/></svg>
+      Overview
+    </div>
+  </div>
+</div>
+
+<!-- DIRECTORY -->
+<div id="tab-dir">
+  <div class="sbar">
+    <div class="sw">
+      <svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" style="width:13px;height:13px"><circle cx="7" cy="7" r="4"/><path d="M10.5 10.5l2.5 2.5"/></svg>
+      <input id="ds" placeholder="Search company or block…" oninput="rDir()">
+    </div>
+  </div>
+  <div class="main">
+    <div class="slbl" id="dlbl">54 Companies</div>
+    <div class="clist" id="dirList"></div>
+    <div class="empty" id="dem" style="display:none"><div class="empty-i">🔍</div>No companies found</div>
+  </div>
+</div>
+
+<!-- CONTACTS -->
+<div id="tab-con" style="display:none">
+  <div class="sbar">
+    <div class="sw">
+      <svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" style="width:13px;height:13px"><circle cx="7" cy="7" r="4"/><path d="M10.5 10.5l2.5 2.5"/></svg>
+      <input id="cs" placeholder="Search name, company, block…" oninput="rCon()">
+    </div>
+    <button class="fbtn" id="pfBtn" onclick="togPF()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" style="width:12px;height:12px"><path d="M5 8a2 2 0 100-4 2 2 0 000 4zm0 0v6M11 13a2 2 0 100-4 2 2 0 000 4zm0 0V2"/></svg>
+      Phone
+    </button>
+  </div>
+  <div class="chips" id="bChips"></div>
+  <div class="main">
+    <div class="slbl" id="clbl">136 Contacts</div>
+    <div class="plist" id="conList"></div>
+    <div class="empty" id="cem" style="display:none"><div class="empty-i">🔍</div>No contacts found</div>
+  </div>
+</div>
+
+<!-- MAIL HUB -->
+<div id="tab-mail" style="display:none">
+  <div class="main" style="max-width:600px">
+    <div class="mcomp">
+      <h3>Compose Bulk Mail</h3>
+      <div class="frow"><label>Send To</label>
+        <select id="mto" onchange="this.value==='comp'?document.getElementById('csr').style.display='':document.getElementById('csr').style.display='none'">
+          <option value="all">All Contacts (136)</option>
+          <option value="hasemail">Contacts with Email</option>
+          <option value="hasphone">Contacts with Phone</option>
+          <option value="comp">Specific Company…</option>
+        </select>
+      </div>
+      <div class="frow" id="csr" style="display:none"><label>Company</label><select id="mcosel"></select></div>
+      <div class="frow"><label>Subject</label><input id="ms" placeholder="e.g. Monthly Maintenance Notice"></div>
+      <div class="frow"><label>Message</label><textarea id="mm" placeholder="Type your message to tenants…"></textarea></div>
+      <button class="sbtn" onclick="sendM()">Send Mail</button>
+    </div>
+    <div class="slbl">Recent Mail Log</div>
+    <div id="mlog"></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="tab-ov" style="display:none">
+  <div class="main">
+    <div class="ovg">
+      <div class="ovc"><div class="lbl">Total Contacts</div><div class="val" style="color:var(--accent)">136</div></div>
+      <div class="ovc"><div class="lbl">Companies</div><div class="val" style="color:var(--blue)">54</div></div>
+      <div class="ovc"><div class="lbl">Have Phone</div><div class="val" style="color:var(--green)">90</div></div>
+      <div class="ovc"><div class="lbl">Have Email</div><div class="val" style="color:var(--yellow)" id="ecount">—</div></div>
+    </div>
+    <div class="slbl">Company Directory</div>
+    <div id="ovCoList"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="ov-wrap" id="modal" onclick="closeMod(event)">
+  <div class="modal"><div class="mhandle"></div><div id="mBody"></div></div>
+</div>
+
+<script>
+const D=[
+{n:"Nirupam Hazra",e:"nirupam.hazra@aajscm.com",p:"6294610063",co:"Aaj Enterprise",bl:"B154"},
+{n:"Ashish Kundu",e:"ashish.kundu@genexlogistics.in",p:"7003242530",co:"Aditya Birla (JAYASHREE)",bl:"B101"},
+{n:"Subhasis Chatterjee",e:"subhasis.chatterjee@adityabirla.com",p:"",co:"Aditya Birla (JAYASHREE)",bl:"B101"},
+{n:"Suman Chatterjee",e:"suman.chatterjee@adityabirla.com",p:"6293019280",co:"Aditya Birla (JAYASHREE)",bl:"B101"},
+{n:"Avik Dey",e:"dey.avik@abfrl.adityabirla.com",p:"8479904486",co:"Aditya Birla (PANTALOONS)",bl:"B123"},
+{n:"BijayKumar Mishra",e:"bijay.mishra@abfrl.adityabirla.com",p:"9902991062",co:"Aditya Birla (PANTALOONS)",bl:"B123"},
+{n:"Jaywant Khetal",e:"jaywant.khetal@abfrl.adityabirla.com",p:"",co:"Aditya Birla (PANTALOONS)",bl:"B123"},
+{n:"Manoj Maity",e:"manoj.maity@abfrl.adityabirla.com",p:"",co:"Aditya Birla (PANTALOONS)",bl:"B123"},
+{n:"Rohan Pawar",e:"rohan.pawar@abfrl.adityabirla.com",p:"",co:"Aditya Birla (PANTALOONS)",bl:"B123"},
+{n:"Reyaz Ahmad",e:"reyazamz@amazon.com",p:"7004568184",co:"Amazon",bl:"B152"},
+{n:"Achintya Das",e:"achintya.das@asianpaints.com",p:"9804928651",co:"Asian Paints",bl:"B113"},
+{n:"Aquib Salam",e:"cfa.mdcdankuni@asianpaint.com",p:"8512012475",co:"Asian Paints",bl:"B113"},
+{n:"Bikash Chowdhury",e:"bikash.chowdhury@atlascopco.com",p:"",co:"Atlas Copco",bl:"B108"},
+{n:"Sudhir Vishwakarma",e:"sudhir.vishwakarma@atlascopco.com",p:"9175973616",co:"Atlas Copco",bl:"B108"},
+{n:"Jafor A",e:"jafor.a@balmerlawrie.com",p:"",co:"Balmer Lawrie",bl:"B159"},
+{n:"Prasant Basu",e:"basu.prasant@balmerlawrie.com",p:"",co:"Balmer Lawrie",bl:"B159"},
+{n:"Tarun Das",e:"das.t@balmerlawrie.com",p:"9038786939",co:"Balmer Lawrie",bl:"B159"},
+{n:"Vishwakarma A",e:"vishwakarma.a@balmerlawrie.com",p:"8840420179",co:"Balmer Lawrie",bl:"B159"},
+{n:"Kartick Ghosh",e:"kartick.ghosh@bectorfoods.com",p:"9547310431",co:"Bector Food",bl:"B153"},
+{n:"Nitesh Kumar Sharma",e:"nitesh.sharma@bectorfoods.com",p:"7978942563",co:"Bector Food",bl:"B153"},
+{n:"RDC Sreerampore Admin",e:"rdcsreeramporeadmin@bergerindia.com",p:"",co:"Berger Paints",bl:"B171/B162"},
+{n:"Rana Ghosh",e:"ranaghosh@bergerindia.com",p:"9831457317",co:"Berger Paints",bl:"B162/B171"},
+{n:"Subrata Roy",e:"subratar@bluestarindia.com",p:"9903315441",co:"Blue Star India",bl:"B120"},
+{n:"Utpal Dey",e:"utpaldey@bluestarindia.com",p:"8777460124",co:"Blue Star India",bl:"B120"},
+{n:"Kuntal Ghosh",e:"kuntal.ghosh@cjdarcl.com",p:"8697256253",co:"CJ DARCL",bl:"B123"},
+{n:"Nirupam Das",e:"nirupam.das@cjdarcl.com",p:"7217632447",co:"CJ DARCL",bl:"B124"},
+{n:"Amit Saha",e:"",p:"9775875440",co:"Cookme",bl:"B115/B112"},
+{n:"Goutam Nag",e:"goutamnag@cookme.in",p:"",co:"Cookme",bl:"B115/B112"},
+{n:"Kingshuk Dhar",e:"kingshukdhar@cookme.in",p:"",co:"Cookme",bl:"B115/B112"},
+{n:"Romit Roy",e:"info.ops.pr@cookme.in",p:"8240370748",co:"Cookme",bl:"B115/B112"},
+{n:"Subhamoy Dutta",e:"subhamoydutta@cookme.in",p:"9830009732",co:"Cookme",bl:"B115/B112"},
+{n:"Partha Das",e:"pdas@countrydelight.in",p:"8826645896",co:"Country Delight",bl:"B166/B167"},
+{n:"Arnab Dutta",e:"arnab.datta@crompton.co.in",p:"9836206608",co:"Crompton",bl:"B160/B158"},
+{n:"Faiyaz Alam",e:"faiyaz.alam@3scsolution.com",p:"9836964330",co:"Crompton",bl:"B160/B164"},
+{n:"Manoj Gond",e:"manoj.gond@3scsolution.com",p:"",co:"Crompton",bl:"B156/B164"},
+{n:"Ayananta Kundu",e:"ayananta.kundu@dbschenker.com",p:"",co:"DB Schenker",bl:"B151"},
+{n:"Priya Shaw",e:"priya.shaw-extern@dbschenker.com",p:"",co:"DB Schenker",bl:"B151"},
+{n:"Prolay Munshi",e:"prolay.munshi@dbschenker.com",p:"",co:"DB Schenker",bl:"B151"},
+{n:"Sayan Singha",e:"sayan.singha-extern@dbschenker.com",p:"7501435022",co:"DB Schenker",bl:"B151"},
+{n:"Subhasish Bhattacharya",e:"subhasish.bhattacharya@dbschenker.com",p:"9831449366",co:"DB Schenker",bl:"B151"},
+{n:"Arun Paul",e:"arun.paul@dhl.com",p:"9830140516",co:"DHL",bl:"B119"},
+{n:"Mazhar Ali Shaikh",e:"mazhar.shaikh@dhl.com",p:"",co:"DHL",bl:"B119"},
+{n:"Satyajit Paul",e:"satyajit.paul@dhl.com",p:"9830140164",co:"DHL",bl:"B119"},
+{n:"Yogesh Raut",e:"yogesh.raut@dhl.com",p:"",co:"DHL",bl:"B119"},
+{n:"Babul Banerjee",e:"babul.banerjee@dpworld.com",p:"9674109100",co:"DP World",bl:"B155"},
+{n:"Dhirendra Yadav",e:"dhirendra.yadav@dpworld.com",p:"",co:"DP World",bl:"B155"},
+{n:"Dipanwita Banerjee",e:"dipanwita.banerjee@dpworld.com",p:"",co:"DP World",bl:"B155"},
+{n:"Papiya Tewari",e:"papiya.tewari@dpworld.com",p:"",co:"DP World",bl:"B155"},
+{n:"Sandeep Shukla",e:"sandeep.shukla@dpworld.com",p:"8420126859",co:"DP World",bl:"B155"},
+{n:"Sujoy Sil",e:"sujoy.sil@dpworld.com",p:"",co:"DP World",bl:"B155"},
+{n:"Santanu Mitra",e:"santanu.mitra@dsv.com",p:"9903842235",co:"DSV",bl:"B173"},
+{n:"Deep Kumar Roy",e:"deconverterp@yahoo.in",p:"9123610330",co:"Deconverter",bl:"B108"},
+{n:"Amit Kothari",e:"amit.kothari@deltaplus.in",p:"8420000549",co:"Delta Plus",bl:"B172"},
+{n:"Purushottam Singh",e:"purushottam.singh@deltaplus.in",p:"8017938997",co:"Delta Plus",bl:"B172"},
+{n:"Adhip Banik",e:"adhip.banik@fedex.com",p:"8292407217",co:"FedEx",bl:"B107"},
+{n:"Amit Sinha",e:"amit.sinha@fedex.com",p:"",co:"FedEx",bl:"B107"},
+{n:"Harshit Gupta",e:"harshit.gupta@fedex.com",p:"7044144854",co:"FedEx",bl:"B107"},
+{n:"Manish Pandey",e:"manish.pandey@fedex.com",p:"8810268883",co:"FedEx",bl:"B107"},
+{n:"Pradip Das",e:"pradip.d@flipkart.com",p:"9903063963",co:"Flipkart",bl:"B106"},
+{n:"Shirsendu Paul",e:"shirsendu.paul@flipkart.com",p:"",co:"Flipkart",bl:"B106"},
+{n:"Parmanand Ramani",e:"pramani@godrejcp.com",p:"9836888080",co:"Godrej",bl:"B104"},
+{n:"Rakesh",e:"secondary.support@godrejcp.com",p:"9875331591",co:"Godrej",bl:"B104"},
+{n:"AM Malik",e:"am.malik@haberwater.com",p:"",co:"Haberwater",bl:"B124"},
+{n:"Hrushikesha Muduli",e:"",p:"9337332297",co:"Haier India",bl:"B168"},
+{n:"Amit Kumar Mishra",e:"amit.mishra@holisolpeople.com",p:"9331355100",co:"Holisol",bl:"B103"},
+{n:"Samir Mistry",e:"samir.mistry@ipispl.in",p:"6289624630",co:"IPISPL",bl:"B107"},
+{n:"Manaranjan Dalai",e:"mdalai01@kenvue.com",p:"9668346980",co:"Johnson & Johnson",bl:"B155"},
+{n:"Pritam Roy",e:"proy28@kenvue.com",p:"9903883835",co:"Johnson & Johnson",bl:"B155"},
+{n:"Saibal Banerjee",e:"saibal.banerjee1@khadims.com",p:"",co:"Khadims",bl:"B109/B111"},
+{n:"Sovanlal Maity",e:"sovanlal.maity@khadims.com",p:"9073934407",co:"Khadims",bl:"B109/B111"},
+{n:"Asim Majumder",e:"",p:"8420425580",co:"Kitply",bl:"B103"},
+{n:"Chiranjib Mondal",e:"",p:"9007870009",co:"LEAP",bl:"B107"},
+{n:"Kushal Bhowmick",e:"kushal.bhowmick@lxpantos.com",p:"9836044106",co:"LG",bl:"B125"},
+{n:"Kartick Ghosh (LXP)",e:"kartick1.ghosh@lxpantos.com",p:"",co:"LG",bl:"B125"},
+{n:"Sourav Nag",e:"sourav.nag@lxpantos.com",p:"7381030028",co:"LG",bl:"B125"},
+{n:"Chandan Dey",e:"chandan.dey@lge.com",p:"9073361612",co:"LG Service",bl:"B107"},
+{n:"Amitava Sarkar",e:"amitava.sarkar@marico.com",p:"",co:"Marico",bl:"B170"},
+{n:"Debashish Paul",e:"debasish.paul@radiantent.in",p:"9831673802",co:"Marico",bl:"B170"},
+{n:"Tapan Das",e:"",p:"9123020806",co:"Marico",bl:"B170"},
+{n:"Upendra Kumar",e:"upendra.kumar@marico.com",p:"9051050502",co:"Marico",bl:"B170"},
+{n:"Anil Bajoria",e:"payroll@mbaazar.in",p:"6393736609",co:"Mbazaar",bl:"B104"},
+{n:"Gaurav",e:"gauraw@mbaazar.in",p:"",co:"Mbazaar",bl:"B104"},
+{n:"Soumya Santra",e:"",p:"9875638610",co:"Mbazaar",bl:"B104"},
+{n:"Deepak Prasad",e:"deepak.prasad@asia.meap.com",p:"9123031648",co:"Mitsubishi",bl:"B122"},
+{n:"Sudeep Chakraborty",e:"sudeepc@mobis.com",p:"8017198993",co:"Mobis",bl:"B117"},
+{n:"Sushant Kumar Behera",e:"sushant@mobis.com",p:"9830111103",co:"Mobis",bl:"B117"},
+{n:"Ajit Sinha",e:"ajit.sinha@in.nestle.com",p:"",co:"Nestle",bl:"B118"},
+{n:"Dibyendu Bandhu",e:"dibyendu.bandhu@in.nestle.com",p:"8910568413",co:"Nestle",bl:"B118"},
+{n:"Milan Ghosh",e:"ctrmilan.ghosh@in.nestle.com",p:"9123924397",co:"Nestle",bl:"B118"},
+{n:"Siddhartha Saha",e:"siddhartha.saha@in.nestle.com",p:"9903955273",co:"Nestle",bl:"B118"},
+{n:"Ashish Ranjan",e:"ashish.ranjan@omlogistics.co.in",p:"",co:"OM Logistics",bl:"B119"},
+{n:"Dankuni Delv",e:"dankuni_delv@omlogistics.com",p:"",co:"OM Logistics",bl:"B119"},
+{n:"Kuldeep Kumar",e:"",p:"9073225804",co:"OM Logistics",bl:"B119"},
+{n:"Surendra Bisht",e:"surendra.bisht@omlogistics.co.in",p:"9073225830",co:"OM Logistics",bl:"B119"},
+{n:"Abhijit Mohapatra",e:"abhijit.mohapatra@pidilite.com",p:"",co:"Pidilite",bl:"B160"},
+{n:"Annada Nayak",e:"annada.nayak@pidilite.com",p:"",co:"Pidilite",bl:"B160"},
+{n:"Ansar Ali Sarkar",e:"kolkata.depo@pidilite.com",p:"8584899316",co:"Pidilite",bl:"B160"},
+{n:"Tuhin Bhattacharya",e:"tuhin.bhattacharyya@pidilite.com",p:"",co:"Pidilite",bl:"B160"},
+{n:"Snehashish Chatterjee",e:"snehasish.chatterjee@prozo.com",p:"8348669064",co:"Prozo",bl:"B100"},
+{n:"Vinay Chandel",e:"vinay.chandel@prozo.com",p:"9721301868",co:"Prozo",bl:"B100"},
+{n:"Debasish Pal",e:"debasish.p@samsung.com",p:"",co:"Samsung",bl:"B169/B110"},
+{n:"Sanjiv Singh",e:"sanjiv.singh@partner.samsung.com",p:"",co:"Samsung",bl:"B169/B110"},
+{n:"Somen Sengupta",e:"",p:"9830541030",co:"Samsung",bl:"B169/B110"},
+{n:"Charu Srivastava",e:"charu.srivastava@se.com",p:"",co:"Schneider Electric",bl:"B157"},
+{n:"Goutam Dasgupta",e:"goutam.dasgupta@se.com",p:"9748743672",co:"Schneider Electric",bl:"B157"},
+{n:"Ratul Maity",e:"ratulmaity.p@non.se.com",p:"8016552385",co:"Schneider Electric",bl:"B157"},
+{n:"Sachankar Gogoi",e:"sachankar.gogoi@se.com",p:"",co:"Schneider Electric",bl:"B157"},
+{n:"Subhankar Biswas",e:"subhankar.biswas@se.com",p:"9748402741",co:"Schneider Electric",bl:"B157"},
+{n:"Sudipta Paul",e:"sudipta.paul@non.se.com",p:"",co:"Schneider Electric",bl:"B157"},
+{n:"Sumit Dey",e:"sumit.dey@non.se.com",p:"8487808649",co:"Schneider Electric",bl:"B157"},
+{n:"Pankaj S",e:"pankaj.s@seabird.co.in",p:"",co:"Seabird",bl:"B161"},
+{n:"Sandip Sarkar",e:"sandip.sarkar@seabird.co.in",p:"8296845600",co:"Seabird",bl:"B161"},
+{n:"Arvind Shaw",e:"arvind.s@stylebaazar.com",p:"6290823624",co:"Style Baazar",bl:"B169/B113"},
+{n:"Dipti Agarwal",e:"dipti.agarwal@stylebaazar.com",p:"9883384530",co:"Style Baazar",bl:"B113/B105"},
+{n:"Sougata Chakraborty",e:"sougata.c@stylebaazar.com",p:"9123068537",co:"Style Baazar",bl:"B169/B105"},
+{n:"Uttam Saha",e:"uttam.saha@stylebaazar.com",p:"7439567586",co:"Style Baazar",bl:"B169/B113"},
+{n:"Chirag Aggarwal",e:"chirag@vyaanmobility.com",p:"9650838580",co:"Sudhraj LLP",bl:"B126"},
+{n:"Rajesh Saha",e:"rajesh.saha@360degreescm.com",p:"9836044106",co:"TGTMC",bl:"B121"},
+{n:"Anindya Dasgupta",e:"anindya.dasgupta1@tvsscs.com",p:"9231064538",co:"TVS SCS",bl:"B103"},
+{n:"Nilaj Kar",e:"nilaj.kar@tvsscs.com",p:"9038001510",co:"TVS SCS",bl:"B103"},
+{n:"NishiKant De",e:"nishikant.de@tvsscs.com",p:"8348113188",co:"TVS SCS",bl:"B103"},
+{n:"Partha Pratim Mitra",e:"partha.mitra@tvsscs.com",p:"9674163295",co:"TVS SCS",bl:"B103"},
+{n:"Juman",e:"erpc.incharge@transystem.co.in",p:"8486756652",co:"Toyota Transystem",bl:"B128"},
+{n:"Akhil Kumar Paul",e:"akhil.safety@vipbags.com",p:"8010701443",co:"VIP Bags",bl:"B114"},
+{n:"Arpan Paul",e:"arpan.paul@vipbags.com",p:"",co:"VIP Bags",bl:"B102"},
+{n:"Prasenjit Mondal",e:"prasenjit.mondal@vipbags.com",p:"8017973790",co:"VIP Bags",bl:"B114"},
+{n:"Rohan Mukherjee",e:"rohan.mukherjee@vipbags.com",p:"7003789763",co:"VIP Bags",bl:"B102"},
+{n:"Sanjeev Singh",e:"sanjeev.singh@vipbags.com",p:"9681583012",co:"VIP Bags",bl:"B102"},
+{n:"Vinay Kumar",e:"vinay.kumar@vipbags.com",p:"",co:"VIP Bags",bl:"B114"},
+{n:"Sunil Chhetri",e:"sunil.chhetri@xpressbees.in",p:"9679026287",co:"Xpressbees",bl:"B116"},
+{n:"Suthirtha Chatterjee",e:"suthirtha.chatterjee@xpressbees.com",p:"",co:"Xpressbees",bl:"B116"},
+{n:"Anand Tiwari",e:"anand.tiwari@zomato.com",p:"",co:"Zomato",bl:"B151"},
+{n:"Arabinda Mondal",e:"arabinda.mondal@zomato.com",p:"",co:"Zomato",bl:"B151"},
+{n:"Dinesh Jakhar",e:"dinesh.jakhar@zomato.com",p:"",co:"Zomato",bl:"B151"},
+{n:"Ritam Ghosh",e:"ritam.ghosh@zomato.com",p:"7003545286",co:"Zomato",bl:"B151"},
+{n:"Subhakanta Swain",e:"subhakanta.swain@zomato.com",p:"",co:"Zomato",bl:"B151"},
+];
+
+const accs=['acc0','acc1','acc2','acc3','acc4','acc5','acc6','acc7'];
+const cos=[...new Set(D.map(c=>c.co))];
+const aMap={};cos.forEach((c,i)=>aMap[c]=accs[i%8]);
+const avPal=['#e8630a','#2563eb','#16a34a','#7c3aed','#db2777','#0891b2','#d97706','#059669','#dc2626','#0d9488'];
+function avBg(s){let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))%avPal.length;return avPal[h];}
+function ini(n){return n.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+
+const phoneIcon=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4C2.5 4 3 2.5 4.5 2.5c1 0 2 1.5 2.5 2.5s-.5 1.5-.5 2c0 0 1 2 3 3 .5 0 1.5-1 2-0.5 1 .5 2.5 1.5 2.5 2.5 0 1.5-1.5 2-1.5 2C8.5 15 1 7.5 2.5 4z"/></svg>`;
+const mailIcon=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 4.5l6 4.5 6-4.5"/></svg>`;
+const xIcon=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>`;
+
+// DIRECTORY
+function rDir(){
+  const q=document.getElementById('ds').value.toLowerCase();
+  const cMap={};
+  D.forEach(c=>{if(!cMap[c.co])cMap[c.co]={co:c.co,bl:c.bl,list:[]};cMap[c.co].list.push(c);});
+  let gs=Object.values(cMap).filter(g=>!q||g.co.toLowerCase().includes(q)||g.bl.toLowerCase().includes(q)||g.list.some(c=>c.n.toLowerCase().includes(q)));
+  const el=document.getElementById('dirList');
+  document.getElementById('dlbl').textContent=`${gs.length} Compan${gs.length!==1?'ies':'y'}`;
+  document.getElementById('dem').style.display=gs.length?'none':'';
+  if(!gs.length){el.innerHTML='';return;}
+  el.innerHTML=gs.map(g=>{
+    const ph=g.list.filter(c=>c.p).length,em=g.list.filter(c=>c.e).length,tot=g.list.length;
+    const sample=g.list.slice(0,4);
+    return`<div class="ccard ${aMap[g.co]}" onclick="openCoMod('${g.co.replace(/'/g,"\\'")}')">
+      <div class="cc-top"><span class="cc-name">${g.co}</span><span class="blk-tag">${g.bl}</span></div>
+      <div class="cc-row">
+        <span class="cc-m"><svg style="width:10px;height:10px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>${tot}</span>
+        <span class="cc-m"><svg style="width:10px;height:10px" viewBox="0 0 16 16" fill="none" stroke="var(--green)" stroke-width="2"><path d="M2.5 4C2.5 4 3 2.5 4.5 2.5c1 0 2 1.5 2.5 2.5s-.5 1.5-.5 2c0 0 1 2 3 3 .5 0 1.5-1 2-.5 1 .5 2.5 1.5 2.5 2.5 0 1.5-1.5 2-1.5 2C8.5 15 1 7.5 2.5 4z"/></svg>${ph}/${tot}</span>
+        <span class="cc-m"><svg style="width:10px;height:10px" viewBox="0 0 16 16" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 4.5l6 4.5 6-4.5"/></svg>${em}/${tot}</span>
+      </div>
+      <div class="cc-names">${sample.map(c=>`<span class="ntag ${c.p&&c.e?'full':!c.p?'notel':'noeml'}">${c.n.split(' ')[0]}</span>`).join('')}${tot>4?`<span class="ntag noeml">+${tot-4}</span>`:''}</div>
+    </div>`;
+  }).join('');
+}
+
+// CONTACTS
+let pf=false,bf='all';
+function initChips(){
+  const bls=[...new Set(D.map(c=>c.bl.split('/')[0]))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  document.getElementById('bChips').innerHTML=`<div class="chip on" onclick="sBl('all',this)">All</div>`+bls.map(b=>`<div class="chip" onclick="sBl('${b}',this)">${b}</div>`).join('');
+}
+function sBl(b,el){bf=b;document.querySelectorAll('#bChips .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');rCon();}
+function togPF(){pf=!pf;document.getElementById('pfBtn').classList.toggle('on',pf);rCon();}
+function rCon(){
+  const q=document.getElementById('cs').value.toLowerCase();
+  let list=D.filter(c=>{
+    const mq=!q||[c.n,c.co,c.bl,c.e].some(v=>(v||'').toLowerCase().includes(q));
+    const mb=bf==='all'||c.bl.includes(bf);
+    return mq&&mb&&(!pf||!!c.p);
+  });
+  const el=document.getElementById('conList');
+  document.getElementById('clbl').textContent=`${list.length} Contact${list.length!==1?'s':''}`;
+  document.getElementById('cem').style.display=list.length?'none':'';
+  if(!list.length){el.innerHTML='';return;}
+  el.innerHTML=list.map(c=>`
+    <div class="pcard" onclick="openConMod(${D.indexOf(c)})">
+      <div class="av" style="background:${avBg(c.n)}">${ini(c.n)}</div>
+      <div class="pinfo">
+        <div class="pname">${c.n}</div>
+        <div class="pco">${c.co}</div>
+        <div class="pbl">${c.bl}</div>
+      </div>
+      <div class="picons">
+        <div class="ico ${c.p?'g':'r'}">${phoneIcon}</div>
+        <div class="ico ${c.e?'b':'gr'}">${mailIcon}</div>
+      </div>
+    </div>`).join('');
+}
+
+// MODALS
+function openCoMod(co){
+  const g=D.filter(c=>c.co===co);
+  document.getElementById('mBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div class="av" style="background:${avBg(co)};width:42px;height:42px;font-size:15px;border-radius:10px">${ini(co)}</div>
+      <div><div class="mtitle">${co}</div><div class="msub">${g[0].bl} · ${g.length} contact${g.length>1?'s':''}</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--text4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;font-weight:700">Contacts</div>
+    ${g.map(c=>`
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border-radius:8px;margin-bottom:5px;cursor:pointer" onclick="openConMod(${D.indexOf(c)})">
+        <div class="av" style="background:${avBg(c.n)};width:30px;height:30px;font-size:11px;border-radius:7px">${ini(c.n)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:700;color:var(--text)">${c.n}</div>
+          <div style="font-size:10px;color:var(--text3)">${c.p||'No phone'}</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <div class="ico ${c.p?'g':'r'}" style="width:22px;height:22px">${phoneIcon}</div>
+          <div class="ico ${c.e?'b':'gr'}" style="width:22px;height:22px">${mailIcon}</div>
+        </div>
+      </div>`).join('')}`;
+  document.getElementById('modal').classList.add('open');
+}
+function openConMod(i){
+  const c=D[i];
+  document.getElementById('mBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="av" style="background:${avBg(c.n)};width:48px;height:48px;font-size:18px;border-radius:12px">${ini(c.n)}</div>
+      <div><div class="mtitle">${c.n}</div><div class="msub">${c.co} · ${c.bl}</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mfield"><div class="mfl">Block/Unit</div><div class="mfv" style="color:var(--accent)">${c.bl}</div></div>
+      <div class="mfield"><div class="mfl">Company</div><div class="mfv">${c.co}</div></div>
+    </div>
+    <div class="mfield"><div class="mfl">Phone</div><div class="mfv">${c.p?`<a href="tel:${c.p}" style="color:var(--green)">${c.p}</a>`:'<span style="color:var(--text4);font-weight:400">Not available</span>'}</div></div>
+    <div class="mfield"><div class="mfl">Email</div><div class="mfv" style="font-size:11px;word-break:break-all">${c.e?`<a href="mailto:${c.e}" style="color:var(--blue)">${c.e}</a>`:'<span style="color:var(--text4);font-weight:400">Not available</span>'}</div></div>
+    <div style="margin-top:4px">
+      <span class="mbadge ${c.p?'ok':'miss'}">${c.p?'Phone confirmed':'No phone'}</span>
+      <span class="mbadge ${c.e?'ok':'miss'}">${c.e?'Email present':'No email'}</span>
+    </div>
+    <div class="macts">
+      ${c.p?`<a href="tel:${c.p}" class="btn btn-p">Call Now</a>`:`<button class="btn btn-d" disabled>No Phone</button>`}
+      ${c.e?`<a href="mailto:${c.e}" class="btn btn-b">Send Email</a>`:`<button class="btn btn-d" disabled>No Email</button>`}
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeMod(e){if(e.target.id==='modal')document.getElementById('modal').classList.remove('open');}
+
+// MAIL HUB
+const ML=[
+  {s:'April Maintenance Schedule',to:'All Contacts',d:'Apr 18, 2026',n:136},
+  {s:'Fire Safety Drill — April 25',to:'All Contacts',d:'Apr 15, 2026',n:136},
+  {s:'Water Supply Interruption Alert',to:'All Contacts',d:'Apr 5, 2026',n:136},
+];
+function initMail(){
+  const sel=document.getElementById('mcosel');
+  cos.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+  rML();
+}
+function rML(){
+  document.getElementById('mlog').innerHTML=ML.map(m=>`
+    <div class="mitem">
+      <div class="mico">${mailIcon}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:700;color:var(--text)">${m.s}</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">To: ${m.to} · ${m.d} · ${m.n} recipients</div>
+      </div>
+      <span class="msent">Sent</span>
+    </div>`).join('');
+}
+function sendM(){
+  const s=document.getElementById('ms').value.trim(),msg=document.getElementById('mm').value.trim();
+  const toEl=document.getElementById('mto');
+  if(!s||!msg){alert('Please fill subject and message.');return;}
+  const cnt=toEl.value==='all'?136:toEl.value==='hasemail'?D.filter(c=>c.e).length:toEl.value==='hasphone'?D.filter(c=>c.p).length:D.filter(c=>c.co===document.getElementById('mcosel').value).length;
+  const to=toEl.value==='comp'?document.getElementById('mcosel').value:toEl.options[toEl.selectedIndex].text;
+  ML.unshift({s,to,d:'Apr 20, 2026',n:cnt});
+  document.getElementById('ms').value='';document.getElementById('mm').value='';
+  rML();alert(`Mail sent to ${cnt} recipient${cnt!==1?'s':''}!`);
+}
+
+// OVERVIEW
+function initOv(){
+  document.getElementById('ecount').textContent=D.filter(c=>c.e).length;
+  const cMap={};D.forEach(c=>{if(!cMap[c.co])cMap[c.co]={co:c.co,bl:c.bl,n:0,p:0,e:0};cMap[c.co].n++;if(c.p)cMap[c.co].p++;if(c.e)cMap[c.co].e++;});
+  document.getElementById('ovCoList').innerHTML=Object.values(cMap).map(g=>`
+    <div class="ovco" onclick="openCoMod('${g.co.replace(/'/g,"\\'")}')">
+      <div class="av" style="background:${avBg(g.co)};width:30px;height:30px;font-size:11px;border-radius:7px">${ini(g.co)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:700;color:var(--text)">${g.co}</div>
+        <div style="font-size:10px;color:var(--text4)">${g.bl}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:13px;font-weight:800;color:var(--text)">${g.n} <span style="font-size:10px;font-weight:400;color:var(--text4)">contacts</span></div>
+        <div style="font-size:10px;color:var(--text3)">📞${g.p} · ✉️${g.e}</div>
+      </div>
+      <svg style="width:14px;height:14px;color:var(--text4);margin-left:4px;flex-shrink:0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg>
+    </div>`).join('');
+}
+
+// TAB SWITCH
+function sw(t,el){
+  ['dir','con','mail','ov'].forEach(id=>document.getElementById('tab-'+id).style.display=id===t?'':'none');
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// INIT
+rDir();initChips();rCon();initMail();initOv();
+</script>
+</body>
+</html>
